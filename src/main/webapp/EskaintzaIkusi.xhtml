@@ -1,0 +1,43 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+    <title>Eskaintza Ikusi</title>
+    <h:outputStylesheet name="css/eskaintza-ikusi.css" />
+</h:head>
+<h:body>
+    <h:form>
+        <h2>Produktuaren informazioa</h2>
+            
+        <h:panelGrid columns="2" cellpadding="6" rendered="#{not empty eskaintzaIkusi.sale}">
+            
+            <h:outputText value="Titulua:" />
+            <h:outputText value="#{eskaintzaIkusi.sale.title}"/>
+            
+            <h:outputText value="Deskripzioa:" />
+            <h:outputText value="#{eskaintzaIkusi.sale.description}" />
+            
+            <h:outputText value="Prezioa:" />
+            <h:outputText value="#{eskaintzaIkusi.sale.price}" />
+            
+            <h:outputText value="Egoera:" />
+            <h:outputText value="#{eskaintzaIkusi.sale.status}" />
+
+            <h:outputText value="Argitarapen eguna:" />
+            <h:outputText value="#{eskaintzaIkusi.sale.publicationDate}" />
+            
+            <h:graphicImage value="/resources/images/#{eskaintzaIkusi.sale.file}"
+                rendered="#{not empty eskaintzaIkusi.sale and not empty eskaintzaIkusi.sale.file}"
+                style="max-width: 300px; height: auto;" />
+            
+            
+        </h:panelGrid>      
+
+        <br />
+        <div class="form-actions" style="display: flex; gap: 10px; grid-column: span 2;">
+        	<h:commandButton value="Itxi" action="EskaintzakKontsultatu"/>
+        </div>
+    </h:form>
+</h:body>
+</html>

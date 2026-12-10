@@ -1,0 +1,35 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+	<title>Saioa Hasi</title>
+	<h:outputStylesheet name="css/login.css" />
+</h:head>
+<h:body>
+	<h:form id = "loginForm">
+	<h:messages globalOnly="true" style="color: red;" />
+		<div class="form-grid">
+			<div class="form-field">
+				<h:outputLabel value="Korreoa:" />
+				<h:inputText id="korreoaInput" value="#{LoginBean.korreoa}"
+					required="true" requiredMessage="Korreoa ezin da hutsik egon." />
+				<h:message for="korreoaInput" style="color: red;" />
+			</div>
+			<div class="form-field">
+				<h:outputLabel value="Pasahitza:" />
+				<h:inputSecret id="pasahitzaInput" value="#{LoginBean.pasahitza}"
+					required="true" requiredMessage="Pasahitza ezin da hutsik egon." />
+				<h:message for="pasahitzaInput" style="color: red;" />
+			</div>
+			<div class="form-actions"
+				style="display: flex; gap: 10px; grid-column: span 2;">
+				<h:commandButton value="Sartu" action="#{LoginBean.sartu}" />
+				<h:commandButton value="Erregistratu" action= "Erregistratu" immediate="true" />
+			</div>
+		</div>
+	</h:form>
+
+
+</h:body>
+</html>

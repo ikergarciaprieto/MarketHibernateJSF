@@ -1,0 +1,124 @@
+/* Centrar el panel */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f2f7f4;
+    color: #2c3e50;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Panel */
+form {
+    background: #ffffff;
+    padding: 30px 35px;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(46, 125, 50, 0.15);
+    width: 100%;
+    max-width: 500px;
+    border-top: 6px solid #2e7d32;
+    border-bottom: 4px solid #fbc02d;
+    box-sizing: border-box;
+}
+
+/* Título (si añades <h2>Saioa Hasi</h2> dentro del form) */
+h2 {
+    color: #1b5e20;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 18px;
+    font-size: 1.45rem;
+}
+
+/* Mensajes globales (h:messages se pinta como <ul>) */
+form ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 14px 0;
+    text-align: center;
+    font-weight: 600;
+}
+
+/* Rejilla de campos: una columna */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+}
+
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-field label {
+    font-weight: 600;
+    font-size: 0.92rem;
+    color: #2e7d32;
+}
+
+/* Campos de texto y contraseña */
+input[type="text"],
+input[type="password"] {
+    padding: 10px 12px;
+    border: 1px solid #c8e6c9;
+    border-radius: 6px;
+    background-color: #fafdfa;
+    font-size: 0.95rem;
+    color: #2c3e50;
+    width: 100%;
+    box-sizing: border-box;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="password"]:focus {
+    outline: none;
+    border-color: #4caf50;
+    box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+}
+
+/* Mensajes de error de cada campo (h:message es un <span>) */
+.form-field span {
+    color: #c62828;
+    font-size: 0.82rem;
+    font-weight: 600;
+}
+
+/* Zona de botones: ocupa todo el ancho (anula el span 2 del inline) */
+.form-actions {
+    grid-column: 1 / -1 !important;
+    display: flex;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+/* Botones, igual que en index.css */
+button,
+input[type="submit"],
+input[type="button"] {
+    background: linear-gradient(135deg, #4caf50, #2e7d32) !important;
+    border: 1px solid #fbc02d !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    padding: 12px 18px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    font-size: 0.95rem !important;
+    flex: 1;
+    text-align: center !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+}
+
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background: linear-gradient(135deg, #fbc02d, #f57f17) !important;
+    color: #ffffff !important;
+}

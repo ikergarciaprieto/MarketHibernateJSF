@@ -1,0 +1,233 @@
+/* Permitir scroll fluido si el contenido es alto, evitando que se corte */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f2f7f4;
+    color: #2c3e50;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* Contenedor principal estilo panel */
+form {
+    background: #ffffff;
+    padding: 25px 35px;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(46, 125, 50, 0.15);
+    width: 100%;
+    max-width: 850px;
+    border-top: 6px solid #2e7d32;
+    border-bottom: 4px solid #fbc02d; /* Toque amarillo corporativo */
+    box-sizing: border-box;
+}
+
+/* Cabecera con el usuario */
+.panel-header {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+.user-badge {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border: 1px solid #c8e6c9;
+}
+
+/* Título */
+h1, h2, h3 {
+    color: #1b5e20;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+/* --- DISTRIBUCIÓN EN DOS COLUMNAS REAL --- */
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* 2 columnas simétricas */
+    gap: 15px 20px;
+}
+
+/* Cada campo individual */
+.form-field {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Elementos que ocupan las dos columnas enteras */
+.form-field.full-width {
+    grid-column: span 2;
+}
+
+/* Etiquetas */
+label, .ui-outputlabel {
+    font-weight: 600;
+    color: #388e3c;
+    margin-bottom: 4px;
+    font-size: 0.85rem;
+}
+
+/* Inputs, números y áreas de texto */
+input[type="text"], 
+input[type="number"], 
+textarea, 
+.ui-inputfield {
+    width: 100% !important;
+    padding: 7px 10px;
+    border: 1px solid #c8e6c9;
+    border-radius: 6px;
+    background-color: #fafdfa;
+    font-size: 0.9rem;
+    color: #333;
+    box-sizing: border-box;
+}
+
+input[type="text"]:focus, 
+input[type="number"]:focus, 
+textarea:focus, 
+.ui-inputfield:focus {
+    border-color: #fbc02d !important;
+    outline: none;
+    box-shadow: 0 0 5px rgba(251, 192, 45, 0.4);
+    background-color: #fff;
+}
+
+/* Botón de archivo con texto legible */
+input[type="file"] {
+    font-size: 0.85rem;
+    color: #555;
+    padding: 5px;
+    background: #fafdfa;
+    border: 1px dashed #fbc02d;
+    border-radius: 6px;
+    width: 100%;
+    box-sizing: border-box;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: linear-gradient(135deg, #fbc02d, #f57f17);
+    color: #fff;
+    border: none;
+    padding: 5px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 10px;
+    font-size: 0.85rem;
+}
+
+/* Previsualización de la imagen centrada */
+.image-preview-container {
+    text-align: center;
+    grid-column: span 2;
+    background: #fafdfa;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px dashed #c8e6c9;
+}
+
+.image-preview-container img {
+    max-width: 120px;
+    max-height: 120px;
+    border-radius: 6px;
+}
+
+/* Botones de acción inferiores */
+.form-actions {
+    grid-column: span 2;
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ui-button, button, input[type="submit"], input[type="button"] {
+    background: linear-gradient(135deg, #4caf50, #2e7d32) !important;
+    border: 1px solid #fbc02d !important;
+    color: white !important;
+    font-weight: 600;
+    padding: 10px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    width: 100%;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.ui-button:hover, button:hover, input[type="submit"]:hover {
+    background: linear-gradient(135deg, #fbc02d, #f57f17) !important;
+    color: #fff !important;
+}
+/* Estilo moderno para mensajes de éxito (Globales) */
+.success-message {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border: 1px solid #c8e6c9;
+    padding: 12px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    text-align: center;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    box-shadow: 0 2px 5px rgba(46, 125, 50, 0.1);
+}
+
+.success-message::before {
+    content: "✅"; /* Emoji de tick verde */
+    font-size: 1.2rem;
+}
+
+.file-upload-wrapper {
+	display: flex;
+	align-items: center;
+	font-size: 0.85rem;
+	color: #555;
+	padding: 5px;
+	background: #fafdfa;
+	border: 1px dashed #fbc02d;
+	border-radius: 6px;
+	width: 100%;
+	box-sizing: border-box;
+	cursor: pointer;
+}
+
+.file-upload-btn {
+	background: linear-gradient(135deg, #fbc02d, #f57f17) !important;
+	color: #fff !important;
+	border: none !important;
+	padding: 5px 12px !important;
+	border-radius: 4px !important;
+	cursor: pointer !important;
+	font-weight: 600 !important;
+	margin-right: 10px !important;
+	font-size: 0.85rem !important;
+	width: auto !important;
+}
+
+.file-upload-btn:hover {
+	background: linear-gradient(135deg, #f9a825, #ef6c00) !important;
+}
+
+.file-upload-label {
+	font-size: 0.85rem;
+	color: #555;
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}

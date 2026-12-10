@@ -1,0 +1,152 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+	xmlns:h="http://xmlns.jcp.org/jsf/html"
+	xmlns:f="http://xmlns.jcp.org/jsf/core"
+	xmlns:p="http://primefaces.org/ui">
+<h:head>
+	<title>Sortu Eskaintza</title>
+	<h:outputStylesheet name="css/eskaintza-sortu.css" />
+</h:head>
+<h:body>
+	<h:form id="form" enctype="multipart/form-data">
+
+		<!-- Erabiltzailea -->
+		<div class="panel-header">
+			<span class="user-badge">#{LoginBean.korreoa}</span>
+		</div>
+
+		<h2>Sortu Eskaintza Berria</h2>
+
+		<!-- Mezu orokorrak eta arrakasta mezuak -->
+		<h:messages globalOnly="true" infoClass="success-message"
+			errorClass="error-message" style="list-style: none; padding: 0;"
+			errorStyle="color: red; font-weight: bold;" />
+
+		<div class="form-grid">
+
+			<!-- TITULUA -->
+			<div class="form-field">
+				<h:outputLabel value="Titulua:" />
+				<h:inputText id="tituluaInput" value="#{eskaintzaSortuBean.titulua}"
+					required="true" requiredMessage="Titulua ezin da hutsik egon." />
+				<h:message for="tituluaInput"
+					style="color:red; font-size: 11px; margin-top:2px; display:block;" />
+			</div>
+
+			<!-- PREZIOA -->
+			<div class="form-field">
+				<h:outputLabel value="Prezioa:" />
+				<h:inputText id="prezioaInput" value="#{eskaintzaSortuBean.prezioa}"
+					required="true" requiredMessage="Prezioa sartu behar da."
+					converterMessage="Prezioa zenbakizkoa izan behar da"
+					validatorMessage="Prezioak 0 baino handiagoa izan behar du.">
+					<f:convertNumber />
+					<f:validateDoubleRange minimum="0.01" />
+				</h:inputText>
+				<h:message for="prezioaInput"
+					style="color:red; font-size: 11px; margin-top:2px; display:block;" />
+			</div>
+
+			<!-- DESKRIPZIOA  -->
+			<div class="form-field full-width">
+				<h:outputLabel value="Deskripzioa:" />
+				<h:inputTextarea id="deskripzioaInput"
+					value="#{eskaintzaSortuBean.deskripzioa}" rows="2" required="true"
+					requiredMessage="Deskripzioa ezin da hutsik egon." />
+				<h:message for="deskripzioaInput"
+					style="color:red; font-size: 11px; margin-top:2px; display:block;" />
+			</div>
+
+			<!-- EGOERA -->
+			<div class="form-field">
+				<h:outputLabel value="Egoera:" />
+				<h:selectOneMenu value="#{eskaintzaSortuBean.egoera}"
+					styleClass="ui-inputfield">
+					<f:selectItem itemValue="Berria" itemLabel="Berria" />
+					<f:selectItem itemValue="Erabilia" itemLabel="Erabilia" />
+				</h:selectOneMenu>
+			</div>
+
+			<!-- EGUNA ETA ORDUA -->
+			<div class="form-field">
+				<h:outputLabel value="Argitarapena eguna eta ordua:" />
+				<p:datePicker id="egunaInput" value="#{eskaintzaSortuBean.eguna}"
+					pattern="yyyy/MM/dd HH:mm" showTime="false"
+					mindate="#{eskaintzaSortuBean.minDate}" required="true"
+					requiredMessage="Data eta ordua sartu behar dira." />
+				<h:message for="egunaInput"
+					style="color:red; font-size: 11px; margin-top:2px; display:block;" />
+			</div>
+
+			<!-- ARGAZKIA (Aukerakoa)-->
+			<div class="form-field full-width">
+				<h:outputLabel value=" " />
+				<div class="file-upload-wrapper">
+					<h:inputFile id="fileInput"
+						value="#{eskaintzaSortuBean.uploadedFile}" style="display: none;"
+						onchange="kudeatuFitxategia(this);" />
+
+					<button type="button" class="file-upload-btn"
+						onclick="document.querySelector('[id$=&quot;fileInput&quot;]').click();">
+						Argazkia igo</button>
+
+					<span id="fileNameText" class="file-upload-label"></span>
+				</div>
+			</div>
+
+			<!-- ARGAZKIAREN AURREBISTA -->
+			<div id="imagenLateralContainer" class="form-field full-width"
+				style="text-align: center; display: none;">
+				<h:outputLabel value="Argazkiaren aurrebista:"
+					style="display:block; margin-bottom:5px;" />
+				<img id="imagenLateral" src="" alt="Aurrebista" width="100"
+					height="100"
+					style="border-radius: 6px; border: 1px dashed #a5d6a7; padding: 3px; object-fit: cover;" />
+			</div>
+
+			<!-- BOTOIAK -->
+			<div class="form-actions"
+				style="display: flex; gap: 10px; grid-column: span 2;">
+				<h:commandButton value="Sortu Eskaintza"
+					action="#{eskaintzaSortuBean.sortuEskaintza}" />
+				<h:button value="Itxi" outcome="index"
+					styleClass="ui-button-secondary" />
+			</div>
+
+		</div>
+
+	</h:form>
+	<script type="text/javascript">
+		function kudeatuFitxategia(input) {
+			const container = document.getElementById("imagenLateralContainer");
+			const img = document.getElementById("imagenLateral");
+			const label = document.getElementById("fileNameText");
+
+			if (!input.files || !input.files[0]) {
+				if (label)
+					label.textContent = "";
+				if (container)
+					container.style.display = "none";
+				if (img)
+					img.src = "";
+				return;
+			}
+
+			if (label) {
+				label.textContent = input.files[0].name;
+			}
+
+			const reader = new FileReader();
+			reader.onload = function(e) {
+				if (img)
+					img.src = e.target.result;
+				if (container)
+					container.style.display = "block";
+			};
+			reader.readAsDataURL(input.files[0]);
+		}
+	</script>
+</h:body>
+</html>

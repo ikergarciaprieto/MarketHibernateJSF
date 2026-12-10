@@ -1,0 +1,45 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Eskaintzak Kontsultatu</title>
+    <h:outputStylesheet name="css/eskaintzak-kontsultatu.css" />
+</h:head>
+<h:body>
+    <h:form>
+        <h2>Eskaintzak bilatu</h2>
+        <h:messages globalOnly="false" style="color:red;" />
+        <p>
+            <h:inputText value="#{eskaintzakKontsultatuBean.bilaketa}" />
+            &nbsp;
+            <h:commandButton value="Bilatu" action="#{eskaintzakKontsultatuBean.bilatu}" />
+        </p>
+        
+        <hr />
+        
+        <h3>Eskaintzak</h3>
+        <h:dataTable value="#{eskaintzakKontsultatuBean.eskaintzak}" var="esk">
+            <h:column>
+                <f:facet name="header">Tituloa</f:facet>
+                <h:commandLink value="#{esk.title}" action="#{eskaintzakKontsultatuBean.ikusiEskaintza(esk)}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Prezioa</f:facet>
+                <h:outputText value="#{esk.price}" />
+            </h:column>
+            <h:column>
+                <f:facet name="header">Argitarapen eguna</f:facet>
+				<h:outputText value="#{esk.publicationDate}" />
+            </h:column>
+        </h:dataTable>
+        
+        <br/>
+        <p>
+            <h:commandButton value="Itxi" action="index?faces-redirect=true" immediate="true" />
+        </p>
+    </h:form>
+</h:body>
+</html>

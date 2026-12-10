@@ -1,0 +1,37 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:ui="http://xmlns.jcp.org/jsf/facelets"
+      xmlns:h="http://xmlns.jcp.org/jsf/html"
+      xmlns:f="http://xmlns.jcp.org/jsf/core">
+<h:head>
+    <title>Merkatua: #{LoginBean.korreoa}</title>
+    <h:outputStylesheet name="css/index.css" />
+</h:head>
+<h:body>
+    <h:form>
+        <div style="text-align: center; margin-top: 50px;">
+            <!-- Hasierako titulua -->
+            <h2>Merkatua: #{LoginBean.korreoa}</h2>
+            <hr style="width: 50%;"/>
+            <br/>
+            
+            <!-- Eskaintza Sortu botoia -->
+            <h:commandButton value="Eskaintza sortu" action="EskaintzaSortu" style="width: 350px; height: 45px; font-size: 14px;" />
+            <br/><br/>
+            
+            <!-- Eskaintzak kontsultatu botoia-->
+            <h:commandButton value="Eskaintzak kontsultatu" action="EskaintzakKontsultatu" style="width: 350px; height: 45px; font-size: 14px;" />
+            <br/><br/><br/>
+            
+            <!-- Saioa Itxi botoia-->
+            <h:commandButton value="Saioa Itxi" action="#{LoginBean.irten}" style="width: 350px; height: 45px; font-size: 14px;" />
+            <br/><br/><br/>
+            
+        </div>
+        
+        <!-- Errore mezuak -->
+        <h:messages globalOnly="true" style="color:red; text-align: center;" />
+    </h:form>
+</h:body>
+</html>

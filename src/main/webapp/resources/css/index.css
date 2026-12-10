@@ -1,0 +1,104 @@
+/* Scroll fluido y centrado del panel */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f2f7f4;
+    color: #2c3e50;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    box-sizing: border-box;
+}
+
+/* Contenedor principal estilo panel */
+form {
+    background: #ffffff;
+    padding: 30px 35px;
+    border-radius: 12px;
+    box-shadow: 0 6px 25px rgba(46, 125, 50, 0.15);
+    width: 100%;
+    max-width: 650px;
+    border-top: 6px solid #2e7d32;
+    border-bottom: 4px solid #fbc02d;
+    box-sizing: border-box;
+}
+
+/* Contenido centrado del menú principal */
+.menu-container {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Títulos */
+h2 {
+    color: #1b5e20;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 12px;
+    font-size: 1.45rem;
+}
+
+h3 {
+    color: #2e7d32;
+    text-align: center;
+    margin-top: 0;
+    margin-bottom: 20px;
+    font-size: 1.15rem;
+    font-weight: 600;
+}
+
+/* Separador horizontal */
+hr {
+    width: 60%;
+    border: none;
+    border-top: 1px solid #c8e6c9;
+    margin: 10px 0 18px 0;
+}
+
+/* Contenedor de botones del menú */
+.menu-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    max-width: 360px;
+    margin-bottom: 10px;
+}
+
+/* Botones principales con el mismo estilo que Sortu Eskaintza Berria */
+.ui-button,
+button,
+input[type="submit"],
+input[type="button"] {
+    background: linear-gradient(135deg, #4caf50, #2e7d32) !important;
+    border: 1px solid #fbc02d !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    padding: 12px 18px !important;
+    border-radius: 6px !important;
+    cursor: pointer !important;
+    font-size: 0.95rem !important;
+    width: 100% !important;
+    text-align: center !important;
+    transition: all 0.3s ease !important;
+    box-sizing: border-box !important;
+}
+
+.ui-button:hover,
+button:hover,
+input[type="submit"]:hover,
+input[type="button"]:hover {
+    background: linear-gradient(135deg, #fbc02d, #f57f17) !important;
+    color: #ffffff !important;
+}
+
+/* Mensajes globales */
+.error-messages {
+    text-align: center;
+    margin-top: 12px;
+    font-weight: 600;
+}

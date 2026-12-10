@@ -1,0 +1,41 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" 
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"
+	xmlns:h="http://xmlns.jcp.org/jsf/html">
+<h:head>
+	<title>Erregistratu</title>
+	<h:outputStylesheet name="css/erregistratu.css" />
+</h:head>
+<h:body>
+	<h:form id = "registerForm">
+	<h:messages globalOnly="true" style="color: red;" />
+		<div class="form-grid">
+			<div class="form-field">
+				<h:outputLabel value="Korreoa:" />
+				<h:inputText id="korreoaInput" value="#{ErregisterBean.korreoa}"
+					required="true" requiredMessage="Korreoa ezin da hutsik egon." />
+				<h:message for="korreoaInput" style="color: red;" />
+			</div>
+			<div class="form-field">
+				<h:outputLabel value="Izena:" />
+				<h:inputText id="izenaInput" value="#{ErregisterBean.izena}"
+					required="true" requiredMessage="Izena ezin da hutsik egon." />
+				<h:message for="izenaInput" style="color: red;" />
+			</div>
+			<div class="form-field">
+				<h:outputLabel value="Pasahitza:" />
+				<h:inputSecret id="pasahitzaInput" value="#{ErregisterBean.pasahitza}"
+					required="true" requiredMessage="Pasahitza ezin da hutsik egon." />
+				<h:message for="pasahitzaInput" style="color: red;" />
+			</div>
+			<div class="form-actions"
+				style="display: flex; gap: 10px; grid-column: span 2;">
+				<h:commandButton value="Erregistratu" action="#{ErregisterBean.erregistratu}" />
+				<h:commandButton value="Saioa Hasi" action = "Login" immediate="true"/>
+			</div>
+		</div>
+	</h:form>
+
+
+</h:body>
+</html>
