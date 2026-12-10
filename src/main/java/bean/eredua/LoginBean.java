@@ -8,7 +8,9 @@ import jakarta.enterprise.context.SessionScoped;
 import jakarta.faces.application.FacesMessage;
 import jakarta.faces.context.FacesContext;
 import jakarta.inject.Named;
-
+/* usa @SessionScoped solo para lo que debe durar toda la sesión (por ejemplo, el usuario logueado), 
+ * @ViewScoped para formularios y pantallas interactivas, y @RequestScoped para cosas sencillas sin estado.
+ */
 @Named("LoginBean")
 @SessionScoped
 public class LoginBean implements Serializable {
