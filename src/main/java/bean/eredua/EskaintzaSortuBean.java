@@ -81,6 +81,7 @@ public class EskaintzaSortuBean implements Serializable {
 			} else {
 				statusValue = 1;
 			}
+			/*Adimen artifiziala erabili da*/
 			if (this.uploadedFile != null && this.uploadedFile.getSize() > 0) {
 				String fileName = this.uploadedFile.getSubmittedFileName();
 
